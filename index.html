@@ -11,17 +11,14 @@
     font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
     -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;
     overflow:hidden}
-
   #state,#out{display:none!important}
 
-  /* Верхний левый угол */
-  #topbar{position:fixed;left:18px;top:14px;z-index:30;
+  #topbar{position:fixed;left:18px;top:14px;z-index:50;
     font:13px/1.45 "Courier New",monospace;letter-spacing:.5px;color:#cfd9e2}
   #topbar .l1{color:#e8f1f7}
   #topbar .l2{color:#8ea4b6}
 
-  /* Нижний левый угол */
-  #bottombar{position:fixed;left:18px;bottom:14px;z-index:30;
+  #bottombar{position:fixed;left:18px;bottom:14px;z-index:50;
     font:13px/1.45 "Courier New",monospace;letter-spacing:.5px;color:#e8f1f7}
 
   main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
@@ -36,13 +33,10 @@
     text-align:center;overflow:hidden}
 
   #tag{display:none}
-
   #modeltitle{margin:0 0 18px;color:#f2f8fc;
     font:300 26px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
     letter-spacing:1px;text-align:left}
-
   #modeltop{display:none}
-
   #modelbox{margin:0;text-align:left}
   #modelbox label{display:none}
   #model-select{width:100%;padding:13px 14px;border:1px solid #3a4a57;border-radius:10px;
@@ -57,7 +51,6 @@
     font:700 14px/1.3 "Courier New",monospace;letter-spacing:1px;cursor:pointer;outline:none}
   #pro-dmem-btn:focus{outline:2px solid #fff}
 
-  /* Кнопка START: белый текст, белый контур, серо-чёрный фон */
   #gobtn{display:block;width:100%;margin:20px 0 0;padding:22px 12px;
     border:2px solid #fff;border-radius:12px;background:#1c2024;
     color:#fff;font:800 34px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -71,23 +64,14 @@
   #gobtn.done{color:#fff;border-color:#fff;background:#1c2024}
   #gobtn.bad{color:#fff;border-color:#fff;background:#1c2024}
 
-  /* Прогресс/статус/диагностика (старые) — скрываем, используем консоль */
   #rail,#gostat,#diag,#reportbox,#buildmsg,#updbtn,#note{display:none}
 
-  /* Полноэкранная консоль после START */
   #console{
-    display:none;
-    position:fixed;
-    left:0;top:0;right:0;bottom:0;
-    z-index:40;
-    background:#000;
-    color:#d8e6f2;
+    display:none;position:fixed;left:0;top:0;right:0;bottom:0;
+    z-index:40;background:#000;color:#d8e6f2;
     font:14px/1.55 "Courier New",monospace;
     padding:54px 18px 24px 18px;
-    overflow:auto;
-    text-align:left;
-    white-space:pre-wrap;
-    word-break:break-word;
+    overflow:auto;text-align:left;white-space:pre-wrap;word-break:break-word;
     -webkit-user-select:text;user-select:text;
   }
   #console .line{margin:0;padding:0}
@@ -95,8 +79,26 @@
   #console .err{color:#ff8b83}
   #console .dim{color:#7e93a5}
   #console .cmd{color:#fff}
-  #console .cursor:after{content:"_";color:#fff}
   #console.active{display:block}
+
+  /* Экран Restart your console */
+  #fatal{
+    display:none;
+    position:fixed;left:0;top:0;right:0;bottom:0;
+    z-index:60;
+    background:#000;
+    color:#ff4d4d;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font:600 28px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    letter-spacing:1px;
+  }
+  #fatal.active{
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-align:center;align-items:center;
+    -webkit-box-pack:center;justify-content:center;
+  }
 
   @media (max-width:520px){
     #card{padding:24px 18px 20px;border-radius:16px}
@@ -104,6 +106,7 @@
     #gobtn{font-size:28px;padding:18px 10px}
     #gobtn[disabled]{font-size:20px;padding:16px 10px}
     #console{font-size:12px;padding:46px 12px 18px 12px}
+    #fatal{font-size:22px}
   }
 </style>
 </head>
@@ -145,8 +148,8 @@
   </section>
 </main>
 
-<!-- Консоль -->
 <div id="console"></div>
+<div id="fatal">Restart your console</div>
 
 <script>
 (function(){
@@ -156,8 +159,8 @@
       BUTTON=document.getElementById("gobtn"),
       STATUS=document.getElementById("gostat"),
       PROBTN=document.getElementById("pro-dmem-btn"),
-      RAIL=document.getElementById("rail"),
-      CONSOLE=document.getElementById("console");
+      CONSOLE=document.getElementById("console"),
+      FATAL=document.getElementById("fatal");
   var LABELS={pro:"PS4 Pro",slim:"PS4 Slim",fat:"PS4 Fat / Original"};
   var KEY="fw1404_console_model_v1";
   var PATH=location.pathname,locked=false;
@@ -195,7 +198,6 @@
     }
   }
 
-  /* ---- Консоль ---- */
   function clr(){ if(CONSOLE)CONSOLE.textContent=""; }
   function line(text,cls){
     if(!CONSOLE)return;
@@ -218,6 +220,8 @@
   };
   window.__consoleLine=line;
   window.__consoleCmd=cmd;
+  window.__consoleClear=clr;
+  window.__fatalShow=function(){ if(FATAL)FATAL.className="active"; };
 
   window.__cleanBar=function(){
     var cfg=window.__PS4_MODEL;
@@ -250,6 +254,7 @@
       if(x.status!==200||!buf||buf.byteLength!==324984){
         line("ERR: GoldHEN preload failed or has wrong length", "err");
         line("status="+x.status+" bytes="+(buf?buf.byteLength:"null"), "err");
+        window.__fatalShow();
         return;
       }
       line("OK: payload loaded ("+buf.byteLength+" bytes)", "ok");
@@ -258,12 +263,12 @@
       cmd("load chain_afunix.js");
       var m=document.createElement("script");m.type="module";
       m.src="./chain_afunix.js?v="+window.__BUILD;
-      m.onerror=function(){line("ERR: loader module unavailable", "err");};
+      m.onerror=function(){line("ERR: loader module unavailable", "err");window.__fatalShow();};
       document.body.appendChild(m);
     };
-    x.onerror=function(){line("ERR: GoldHEN preload network error", "err");};
-    x.ontimeout=function(){line("ERR: GoldHEN preload timed out", "err");};
-    try{x.send(null);}catch(e){line("ERR: "+String(e), "err");}
+    x.onerror=function(){line("ERR: GoldHEN preload network error", "err");window.__fatalShow();};
+    x.ontimeout=function(){line("ERR: GoldHEN preload timed out", "err");window.__fatalShow();};
+    try{x.send(null);}catch(e){line("ERR: "+String(e), "err");window.__fatalShow();}
   };
   if(PROBTN)PROBTN.onclick=function(){
     if(locked||!SELECT||SELECT.value!=="pro"||fw!=="14.04")return;
@@ -284,9 +289,29 @@
   var b=document.getElementById("gobtn"),s=document.getElementById("gostat"),
       f=document.getElementById("fill"),d=document.getElementById("diag"),
       armed=false,pressed=false;
-  var CONSOLE=document.getElementById("console");
   function line(t,cls){ if(window.__consoleLine) window.__consoleLine(t,cls); }
   function cmd(t){ if(window.__consoleCmd) window.__consoleCmd(t); }
+  function fatal(){ if(window.__fatalShow) window.__fatalShow(); }
+
+  var seenSteps=0;
+
+  function dumpNewSteps(k){
+    if(!k||!k.steps)return;
+    var arr=k.steps;
+    while(seenSteps<arr.length){
+      var stp=arr[seenSteps];
+      seenSteps++;
+      var head="step "+(stp.n||seenSteps)+" ("+(stp.label||"?")+")";
+      line(head, "dim");
+      if(stp.res!=null){
+        var res=String(stp.res);
+        var parts=res.split(/\r?\n/);
+        for(var i=0;i<parts.length;i++){
+          if(parts[i]!=="") line("  "+parts[i]);
+        }
+      }
+    }
+  }
 
   window.__loaderOnJb=function(){
     if(b.disabled||pressed)return;
@@ -296,43 +321,34 @@
     get("/jb",function(st,j){
       if(!j||!j.ok){
         line("ERR: /jb failed: "+((j&&j.why)||("http "+st)), "err");
+        fatal();
         return;
       }
       line("OK: /jb accepted", "ok");
-      var lastStep=-1;
+      var lastPhase="";
       var poll=setInterval(function(){
         get("/jbstat",function(st2,k){
           if(!k)return;
           var tot=k.total||7;
-          if(typeof k.step==="number" && k.step!==lastStep){
-            lastStep=k.step;
-            line("[step "+k.step+"/"+tot+"]"+(k.phase?(" "+k.phase):""), "dim");
+          if(k.phase && k.phase!==lastPhase){
+            lastPhase=k.phase;
+            cmd(k.phase);
           }
+          dumpNewSteps(k);
           if(k.state==="running"){
-            if(k.phase && k.phase!==window.__lastPhase){
-              window.__lastPhase=k.phase;
-              cmd(k.phase);
-            }
           }else if(k.state==="done"){
             clearInterval(poll);
+            dumpNewSteps(k);
             line("DONE", "ok");
-            if(k.steps&&k.steps.length){
-              for(var i=0;i<k.steps.length;i++){
-                var stp=k.steps[i];
-                line("step "+(stp.n||"?")+" ("+(stp.label||"?")+"): "+(stp.res!=null?String(stp.res):"ok"), "dim");
-              }
-            }
           }else if(k.state==="failed"){
             clearInterval(poll);
+            dumpNewSteps(k);
             line("STOP: "+(k.err||"failed"), "err");
-            if(k.steps&&k.steps.length){
-              var last=k.steps[k.steps.length-1];
-              if(last&&last.res!=null)line("console answer:\n"+last.res, "err");
-            }
             if(k.tail&&k.tail.length){
               line("log tail:", "dim");
               for(var j2=0;j2<k.tail.length;j2++) line(k.tail[j2], "dim");
             }
+            fatal();
           }
         });
       },1000);
@@ -359,11 +375,13 @@
         if(window.__cleanBar)window.__cleanBar();
         b.disabled=false;b.textContent="START";
         line("primitive ready", "ok");
+        if(window.__loaderOnJb) window.__loaderOnJb();
       }
     });
     if(waited>240000&&!armed){
       clearInterval(arm);
       line("ERR: primitive did not come up", "err");
+      fatal();
     }
   },1000);
 })();
