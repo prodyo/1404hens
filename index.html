@@ -7,112 +7,105 @@
 <style>
   *{-webkit-box-sizing:border-box;box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{background:#070b10;
-    background-image:-webkit-radial-gradient(50% 0%,circle,#152631 0%,#0a1219 45%,#070b10 100%);
-    background-image:radial-gradient(circle at 50% 0%,#152631 0%,#0a1219 45%,#070b10 100%);
-    color:#e8f1f7;font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  body{background:#000;color:#e8f1f7;
+    font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
     -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
   #state,#out{display:none!important}
+
+  /* Верхний левый угол */
+  #topbar{position:fixed;left:18px;top:14px;z-index:20;
+    font:13px/1.45 "Courier New",monospace;letter-spacing:.5px;color:#cfd9e2}
+  #topbar .l1{color:#e8f1f7}
+  #topbar .l2{color:#8ea4b6}
+
   main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
     -webkit-box-align:center;-webkit-align-items:center;align-items:center;
     padding:24px 16px}
-  #card{position:relative;width:100%;max-width:560px;padding:40px 40px 30px;
-    border:1px solid #1d2d38;border-radius:22px;background:#0d161e;
-    background-image:-webkit-linear-gradient(top,#111d26 0%,#0b131a 100%);
-    background-image:linear-gradient(180deg,#111d26 0%,#0b131a 100%);
-    -webkit-box-shadow:0 28px 70px rgba(0,0,0,.6);box-shadow:0 28px 70px rgba(0,0,0,.6);
+
+  #card{position:relative;width:100%;max-width:560px;padding:34px 34px 26px;
+    border:1px solid #1d2d38;border-radius:18px;background:#0a0f14;
+    -webkit-box-shadow:0 24px 60px rgba(0,0,0,.7);box-shadow:0 24px 60px rgba(0,0,0,.7);
     text-align:center;overflow:hidden}
-  #card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#65e6b3;
-    background-image:-webkit-linear-gradient(left,#38bdf8 0%,#65e6b3 55%,#a7f3d0 100%);
-    background-image:linear-gradient(90deg,#38bdf8 0%,#65e6b3 55%,#a7f3d0 100%)}
-  #tag{display:inline-block;margin:2px 0 14px;padding:4px 12px;border:1px solid #24414f;
-    border-radius:999px;color:#7fdcc2;font:12px/1.4 "Courier New",monospace;
-    letter-spacing:2px;text-transform:uppercase;background:rgba(101,230,179,.06)}
-  h1{margin:0;font-size:46px;line-height:1.1;letter-spacing:2px;font-weight:800;color:#f2f8fc}
-  #sub{margin:10px 0 0;color:#a7bccd;font:13px/1.5 "Courier New",monospace;letter-spacing:1px}
-  #gobtn{display:block;width:100%;margin:20px 0 0;padding:30px 12px;
-    border:1px solid #2f6f5d;border-radius:16px;background:#0c1b1a;
-    background-image:-webkit-linear-gradient(top,#112824 0%,#0b1a18 100%);
-    background-image:linear-gradient(180deg,#112824 0%,#0b1a18 100%);
-    color:#65e6b3;font:800 50px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
-    letter-spacing:8px;cursor:pointer;outline:none;
-    -webkit-transition:all .25s;transition:all .25s}
+
+  #tag{display:none}
+
+  #modeltitle{margin:0 0 18px;color:#f2f8fc;
+    font:300 26px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    letter-spacing:1px;text-align:left}
+
+  #modeltop{display:none}
+
+  #modelbox{margin:0;text-align:left}
+  #modelbox label{display:none}
+  #model-select{width:100%;padding:13px 14px;border:1px solid #3a4a57;border-radius:10px;
+    background:#0d141b;color:#e8f1f7;font:16px/1.4 "Courier New",monospace;outline:none;
+    -webkit-appearance:none;appearance:none}
+  #model-select:focus{border-color:#fff;outline:2px solid #fff}
+  #modelnote{min-height:28px;margin:10px 0 0;color:#8ea4b6;
+    font:12px/1.5 "Courier New",monospace;text-align:left}
+
+  #pro-dmem-btn{display:none;width:100%;margin:10px 0 0;padding:12px 10px;
+    border:1px solid #7a3834;border-radius:10px;background:#1d1111;color:#ff8b83;
+    font:700 14px/1.3 "Courier New",monospace;letter-spacing:1px;cursor:pointer;outline:none}
+  #pro-dmem-btn:focus{outline:2px solid #ff8b83}
+
+  #gobtn{display:block;width:100%;margin:20px 0 0;padding:22px 12px;
+    border:1px solid #2f6f5d;border-radius:12px;background:#0c1b1a;
+    color:#65e6b3;font:800 34px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    letter-spacing:6px;cursor:pointer;outline:none;
+    -webkit-transition:all .2s;transition:all .2s}
   #gobtn:focus{outline:3px solid #65e6b3;outline-offset:2px}
-  #gobtn[disabled]{padding:26px 12px;color:#6a7b8a;border-color:#22303a;background:#0b141b;
-    background-image:none;font-size:30px;letter-spacing:5px;cursor:default}
-  #gobtn:not([disabled]){-webkit-animation:pulse 2.2s ease-in-out infinite;
-    animation:pulse 2.2s ease-in-out infinite}
-  @-webkit-keyframes pulse{0%,100%{-webkit-box-shadow:0 0 24px rgba(101,230,179,.10)}
-    50%{-webkit-box-shadow:0 0 0 6px rgba(101,230,179,.05),0 0 34px rgba(101,230,179,.30)}}
-  @keyframes pulse{0%,100%{box-shadow:0 0 24px rgba(101,230,179,.10)}
-    50%{box-shadow:0 0 0 6px rgba(101,230,179,.05),0 0 34px rgba(101,230,179,.30)}}
-  #gobtn.run{padding:26px 12px;color:#8ee9c8;border-color:#2f6f5d;background-image:none;
-    background:#0c1b1a;font-size:30px;letter-spacing:2px;
-    -webkit-animation:pulse 1.4s ease-in-out infinite;animation:pulse 1.4s ease-in-out infinite}
-  #gobtn.done{color:#7df0a6;border-color:#2f8151;background-image:none;background:#0e1f16;
-    -webkit-animation:none;animation:none}
-  #gobtn.bad{color:#ff8b83;border-color:#7a3834;background-image:none;background:#1d1111;
-    -webkit-animation:none;animation:none}
-  #rail{width:100%;height:8px;margin:20px 0 0;background:#0b141b;border:1px solid #1a2832;
+  #gobtn[disabled]{padding:20px 12px;color:#6a7b8a;border-color:#22303a;background:#0b141b;
+    font-size:24px;letter-spacing:4px;cursor:default}
+  #gobtn.run{padding:20px 12px;color:#8ee9c8;border-color:#2f6f5d;background:#0c1b1a;
+    font-size:24px;letter-spacing:2px}
+  #gobtn.done{color:#7df0a6;border-color:#2f8151;background:#0e1f16}
+  #gobtn.bad{color:#ff8b83;border-color:#7a3834;background:#1d1111}
+
+  /* Прогресс/статус/диагностика скрыты до запуска */
+  #rail,#gostat,#diag,#reportbox,#buildmsg,#updbtn,#note{display:none}
+  #rail{width:100%;height:8px;margin:18px 0 0;background:#0b141b;border:1px solid #1a2832;
     border-radius:999px;overflow:hidden}
   #fill{height:100%;width:0;background:#65e6b3;
-    background-image:-webkit-linear-gradient(left,#38bdf8,#65e6b3);
-    background-image:linear-gradient(90deg,#38bdf8,#65e6b3);
     -webkit-transition:width .3s;transition:width .3s}
-  #fill.done{background:#62e28e;background-image:none}
-  #fill.bad{background:#ff756d;background-image:none}
-  #gostat{margin-top:16px;min-height:22px;color:#8ea4b6;
-    font:15px/1.5 "Courier New",monospace;letter-spacing:.5px;direction:ltr;
-    text-align:center;word-break:break-word}
+  #fill.done{background:#62e28e}
+  #fill.bad{background:#ff756d}
+  #gostat{margin-top:14px;min-height:22px;color:#8ea4b6;
+    font:14px/1.5 "Courier New",monospace;letter-spacing:.5px;text-align:center;
+    word-break:break-word}
   #gostat.ok{color:#62e28e}
-  #gostat.bad{color:#ff9a92;text-align:left;padding:11px 14px;border:1px solid #3a2220;
-    border-radius:12px;background:rgba(255,117,109,.06);font-size:13px}
-  #diag{display:none;width:100%;max-height:30vh;overflow:auto;margin:14px 0 0;
-    padding:12px 14px;border:1px solid #22323e;border-radius:12px;background:#070d12;
-    color:#c6d4e0;font:13px/1.5 "Courier New",monospace;text-align:left;
-    white-space:pre-wrap;word-break:break-all;-webkit-user-select:text;user-select:text;
-    direction:ltr}
-  #buildmsg{margin-top:20px;min-height:16px;color:#7e93a5;
-    font:12px/1.5 "Courier New",monospace;letter-spacing:.5px;text-align:center;direction:ltr}
-  #updbtn{display:inline-block;margin:10px auto 0;padding:11px 22px;border:1px solid #2b3f4d;
-    border-radius:999px;background:transparent;color:#a7bccd;
-    font:12px/1.2 "Courier New",monospace;letter-spacing:1.5px;cursor:pointer;outline:none;
-    -webkit-transition:all .2s;transition:all .2s}
-  #updbtn:focus,#updbtn:active{border-color:#3c8d7a;color:#a7f3d0}
-  #note{margin:16px 0 0;color:#6e8496;font:11px/1.6 "Courier New",monospace;
-    letter-spacing:.5px;text-align:center}
-  #modeltop{margin:8px 0 0;color:#a7bccd;font:12px/1.5 "Courier New",monospace;letter-spacing:1px}
-  #modelbox{margin:12px 0 0;text-align:left}
-  #modelbox label{display:block;margin-bottom:6px;color:#c3d2de;font:12px/1.4 "Courier New",monospace;letter-spacing:1px}
-  #model-select{width:100%;padding:11px 10px;border:1px solid #2b3f4d;border-radius:10px;
-    background:#0a1219;color:#e8f1f7;font:15px/1.4 "Courier New",monospace;outline:none}
-  #model-select:focus{outline:2px solid #65e6b3}
-  #modelnote{min-height:32px;margin:8px 0 0;color:#8ea4b6;font:11px/1.5 "Courier New",monospace}
-  #pro-dmem-btn{display:none;width:100%;margin:10px 0 0;padding:12px 10px;border:1px solid #7a3834;
-    border-radius:10px;background:#1d1111;color:#ff8b83;font:700 14px/1.3 "Courier New",monospace;
-    letter-spacing:1px;cursor:pointer;outline:none}
-  #pro-dmem-btn:focus{outline:2px solid #ff8b83}
+  #gostat.bad{color:#ff9a92;text-align:left;padding:10px 12px;border:1px solid #3a2220;
+    border-radius:10px;background:rgba(255,117,109,.06);font-size:12px}
+  #diag{width:100%;max-height:30vh;overflow:auto;margin:12px 0 0;
+    padding:10px 12px;border:1px solid #22323e;border-radius:10px;background:#070d12;
+    color:#c6d4e0;font:12px/1.5 "Courier New",monospace;text-align:left;
+    white-space:pre-wrap;word-break:break-all;-webkit-user-select:text;user-select:text}
   #reportbox{display:none}
+
   @media (max-width:520px){
-    #card{padding:26px 20px 20px;border-radius:18px}
-    h1{font-size:34px}
-    #gobtn{font-size:36px;padding:24px 10px}
-    #gobtn[disabled]{font-size:24px;padding:18px 10px}
-    #gobtn.run{font-size:22px;padding:20px 10px;letter-spacing:1px}
-    #gostat.bad{font-size:12px}
+    #card{padding:24px 18px 20px;border-radius:16px}
+    #modeltitle{font-size:21px}
+    #gobtn{font-size:28px;padding:18px 10px}
+    #gobtn[disabled]{font-size:20px;padding:16px 10px}
   }
 </style>
 </head>
 <body>
 <script src="./host.js?v=fw1404-efd7eaf111bd"></script>
 <div id="state"></div><div id="out"></div>
+
+<!-- Верхний левый угол -->
+<div id="topbar">
+  <div class="l1">PS4 14.04 // GoldHEN</div>
+  <div class="l2">press START to run</div>
+</div>
+
 <main>
   <section id="card">
     <div id="tag">PS4 HEN LOADER</div>
-    <h1>FW 14.04</h1>
-    <p id="sub">GoldHEN v2.4b19 / one-button chain / 7 gated steps</p>
+    <h1 id="modeltitle">Select your ps4 model</h1>
     <div id="modeltop">Console model: not selected</div>
     <div id="modelbox">
       <label for="model-select">SELECT YOUR PS4 MODEL</label>
@@ -137,28 +130,14 @@
 </main>
 
 <script>
-/* ES5 ONLY on purpose: this runs before anything else on the console.
-   ---------------------------------------------------------------------
-   THE ADDRESS BAR.
-   The bootstrap reads its settings out of location.search, and it is never
-   edited here, so they have to be in the URL when the module loads:
-     chain_afunix.js  repl, verbose, h1, primattempts
-     core.js          slots          <- 5000000 is MEASURED; 500000 gives
-                                        source-covered=false and ADDROF-FAIL
-   They are therefore pushed in with history.replaceState -- no navigation,
-   no second page load -- and taken straight back out again the moment the
-   console's own REPL is up. Waiting for the REPL is not a guess: it only
-   comes up after the whole primitive is built, so every one of those reads
-   is long past by then. (`auto` is NOT read by anything in the chain; the
-   old 14.02 page invented it for its own redirect, which is why there is no
-   redirect here at all.) */
 (function(){
   var SELECT=document.getElementById("model-select"),
       NOTE=document.getElementById("modelnote"),
       TOP=document.getElementById("modeltop"),
       BUTTON=document.getElementById("gobtn"),
       STATUS=document.getElementById("gostat"),
-      PROBTN=document.getElementById("pro-dmem-btn");
+      PROBTN=document.getElementById("pro-dmem-btn"),
+      RAIL=document.getElementById("rail");
   var LABELS={pro:"PS4 Pro",slim:"PS4 Slim",fat:"PS4 Fat / Original"};
   var KEY="fw1404_console_model_v1";
   var PATH=location.pathname,locked=false;
@@ -187,12 +166,12 @@
       "Manual model selection. Same FW 14.04 offsets and all seven gates are retained.";
     if(BUTTON){
       BUTTON.disabled=!ok||fw!=="14.04";
-      BUTTON.textContent=fw!=="14.04"?"FW 14.04 ONLY":(ok?"START LOADER":"SELECT MODEL");
+      BUTTON.textContent=fw!=="14.04"?"FW 14.04 ONLY":(ok?"START":"SELECT MODEL");
     }
     if(PROBTN)PROBTN.style.display=(model==="pro"&&fw==="14.04")?"block":"none";
     if(STATUS){
       if(fw!=="14.04")STATUS.textContent="Open on a PS4 with FW 14.04. Selecting a model does not override firmware.";
-      else STATUS.textContent="Choose model, then press START LOADER.";
+      else STATUS.textContent="Choose model, then press START.";
     }
   }
   window.__cleanBar=function(){
@@ -203,6 +182,8 @@
   window.__startModelLoader=function(proDmem){
     if(locked||!window.__PS4_MODEL||fw!=="14.04")return;
     locked=true;if(SELECT)SELECT.disabled=true;
+    if(RAIL)RAIL.style.display="block";
+    if(STATUS)STATUS.style.display="block";
     if(BUTTON){BUTTON.disabled=true;BUTTON.textContent="PRELOAD";}
     if(PROBTN)PROBTN.disabled=true;
     try{localStorage.setItem(KEY,window.__PS4_MODEL.id);}catch(e){}
@@ -261,9 +242,8 @@
   function hideDiag(){ d.style.display="none"; d.textContent=""; }
   function showDiag(t){
     if(!t)return;
-    d.textContent=t; d.style.display="block"; d.scrollTop=d.scrollHeight;
+    d.style.display="block";d.textContent=t; d.scrollTop=d.scrollHeight;
   }
-  /* ---- TEST REPORT: turn a STOP into one copyable diagnostic block ---- */
   function buildReport(k){
     var hs=(window.__HOST&&window.__HOST.jb)?window.__HOST.jb.steps:[];
     var last=(hs&&hs.length)?hs[hs.length-1]:null;
@@ -291,8 +271,6 @@
       +"answer: "+(res||"(none)")+"\n"
       +"log_tail:\n"+(tail.length?tail.join("\n"):"(no log)")+"\n";
   }
-  /* The gobtn is owned by the model loader now: it starts the loader while
-     not locked, and fires /jb only after arming (when the REPL is up). */
   window.__loaderOnJb=function(){
     if(b.disabled||pressed)return;
     if(!window.__MODEL_LOADER_STARTED)return;
@@ -346,17 +324,14 @@
     try{x.send(null);}catch(e){cb(0,null);}
   }
 
-  /* ARMING. Not pressable until the console's own REPL is long-polling
-     GET /cmd -- that is what executes the stages, so arming on anything
-     else would queue work nothing is listening for. */
   var waited=0,arm=setInterval(function(){
     if(!window.__MODEL_LOADER_STARTED)return;
     waited+=1000;
     get("/jbstat",function(st,j){
       if(j&&j.page_alive&&!armed&&!pressed){
         armed=true;clearInterval(arm);
-        if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
-        b.disabled=false;b.textContent="JB";s.className="";s.textContent="";
+        if(window.__cleanBar)window.__cleanBar();
+        b.disabled=false;b.textContent="START";s.className="";s.textContent="";
         try{b.focus();}catch(e){}
       }
     });
@@ -369,30 +344,20 @@
 </script>
 
 <script>
-/* BUILD + cache update (WebKitty-style swapCache flow + manual UPDATE).
-   BUILD is rewritten by tools/bump-cache.mjs on every deploy, together with
-   the ?v= query on host.js and chain_afunix.js (and the matching entries in
-   cache.appcache), so the line at the bottom of the screen tells you which
-   copy the console is running.
-   The manifest keeps the fixed URL cache.appcache: the console checks it on
-   every visit, sees the new sha256 lines, re-downloads the listed files and
-   fires updateready -> swapCache + reload (below). UPDATE / CLEAR CACHE is
-   the manual override: it drops local caches and navigates with ?fresh=, a
-   URL AppCache has no entry for, so the browser fetches a new page straight
-   from the network. */
 (function(){
   var BUILD = "fw1404-efd7eaf111bd"; // @bump-build
+  window.__BUILD=BUILD;
+  /* BUILD + cache update logic сохранены, но визуальные элементы (buildmsg, updbtn, note) скрыты.
+     Оставляем проверку обновлений и AppCache-логику без изменений. */
   var el=document.getElementById("buildmsg");
   var ub=document.getElementById("updbtn");
-  var base="build "+BUILD;
-  function show(extra){ if(el)el.textContent=extra?base+"  |  "+extra:base; }
+  function show(extra){ if(el)el.textContent=extra?"build "+BUILD+"  |  "+extra:"build "+BUILD; }
   show("");
-  window.__BUILD=BUILD;
   function runInProgress(){
     var b=document.getElementById("gobtn");
     if(!b)return false;
     var t=b.textContent;
-    return b.disabled&&t!=="WAIT"&&t!=="JB";
+    return b.disabled&&t!=="WAIT"&&t!=="START";
   }
   function freshNav(msg){
     show(msg||"reloading fresh...");
@@ -400,56 +365,18 @@
       location.replace(location.pathname+"?fresh="+(+new Date()));
     },350);
   }
-  function hardUpdate(){
-    show("clearing local cache...");
+  if(ub)ub.onclick=function(){
     try{ if(window.applicationCache){ try{ window.applicationCache.update(); }catch(e){} } }catch(e){}
-    try{
-      if(window.caches&&caches.keys){
-        caches.keys().then(function(ks){
-          for(var i=0;i<ks.length;i++){
-            if(ks[i].indexOf("fw1404-")===0){ try{ caches.delete(ks[i]); }catch(e){} }
-          }
-        })["catch"](function(){});
-      }
-    }catch(e){}
-    try{
-      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
-        navigator.serviceWorker.getRegistrations().then(function(rs){
-          for(var i=0;i<rs.length;i++){ try{ rs[i].unregister(); }catch(e){} }
-        })["catch"](function(){});
-      }
-    }catch(e){}
     freshNav("clearing local cache...");
-  }
-  if(ub)ub.onclick=function(){ hardUpdate(); };
-
+  };
   var ac=window.applicationCache;
   if(ac&&ac.addEventListener){
-    function pct(e){
-      return (e&&e.lengthComputable&&e.total)?(" "+Math.round(e.loaded/e.total*100)+"%"):"";
-    }
-    ac.addEventListener("checking",function(){ show("checking cache..."); });
-    ac.addEventListener("downloading",function(){ show("downloading update..."); });
-    ac.addEventListener("progress",function(e){ show("caching update"+pct(e)); });
-    ac.addEventListener("noupdate",function(){ show("cache up to date"); });
-    ac.addEventListener("cached",function(){ show("cached"); });
     ac.addEventListener("updateready",function(){
       try{ ac.swapCache(); }catch(e){}
-      if(!runInProgress()){
-        show("update cached - reloading...");
-        setTimeout(function(){ location.reload(); },900);
-      }else{
-        show("update cached - reload after this run");
-      }
+      if(!runInProgress()){ setTimeout(function(){ location.reload(); },900); }
     });
-    ac.addEventListener("obsolete",function(){ show("cache obsolete"); });
-    ac.addEventListener("error",function(){ show(""); });
     try{ ac.update(); }catch(e){}
   }
-
-  /* Ask the server for the current manifest with a cache-busting query
-     (neither HTTP cache nor AppCache answers that URL) and compare its
-     build id with this page's BUILD. Newer -> navigate fresh once. */
   function checkUpdate(){
     try{
       var x=new XMLHttpRequest();
@@ -458,11 +385,11 @@
         if(x.readyState!==4||x.status!==200)return;
         var m=/# build (\S+)/.exec(x.responseText);
         if(!m)return;
-        if(m[1]===BUILD){ if(!ac)show("up to date"); return; }
-        if(runInProgress()){ show("new build "+m[1]+" ready - UPDATE after this run"); return; }
+        if(m[1]===BUILD){ return; }
+        if(runInProgress()){ return; }
         var last=0;
         try{ last=+(sessionStorage.getItem("fw1404_fresh")||0); }catch(e){}
-        if(last&&(Date.now()-last)<15000){ show("new build "+m[1]+" - press UPDATE"); return; }
+        if(last&&(Date.now()-last)<15000){ return; }
         try{ sessionStorage.setItem("fw1404_fresh",""+Date.now()); }catch(e){}
         freshNav("new build "+m[1]+" - updating...");
       };
@@ -474,13 +401,6 @@
 </script>
 
 <script>
-/* The loader module is appended only by __startModelLoader(), after the user
-   has selected a console model. */
-</script>
-<script>
-/* Web cache (modern browsers, https only): sw.js precaches every file the
-   chain needs. Old PS4 WebKit has no service workers - it uses the
-   manifest="cache.appcache" attribute above instead. */
 (function(){
   if(location.protocol!=="https:")return;
   if(!("serviceWorker" in navigator))return;
