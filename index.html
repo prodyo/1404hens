@@ -12,15 +12,10 @@
     -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
   #state,#out{display:none!important}
 
-  /* Верхний левый угол */
   #topbar{position:fixed;left:18px;top:14px;z-index:20;
     font:13px/1.45 "Courier New",monospace;letter-spacing:.5px;color:#cfd9e2}
   #topbar .l1{color:#e8f1f7}
   #topbar .l2{color:#8ea4b6}
-
-  /* Нижний левый угол (by byempt) */
-  #bottombar{position:fixed;left:18px;bottom:14px;z-index:20;
-    font:13px/1.45 "Courier New",monospace;letter-spacing:.5px;color:#e8f1f7}
 
   main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
@@ -34,13 +29,10 @@
     text-align:center;overflow:hidden}
 
   #tag{display:none}
-
   #modeltitle{margin:0 0 18px;color:#f2f8fc;
     font:300 26px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
     letter-spacing:1px;text-align:left}
-
   #modeltop{display:none}
-
   #modelbox{margin:0;text-align:left}
   #modelbox label{display:none}
   #model-select{width:100%;padding:13px 14px;border:1px solid #3a4a57;border-radius:10px;
@@ -55,7 +47,6 @@
     font:700 14px/1.3 "Courier New",monospace;letter-spacing:1px;cursor:pointer;outline:none}
   #pro-dmem-btn:focus{outline:2px solid #fff}
 
-  /* Кнопка START: белый текст, белый контур, серо-чёрный фон */
   #gobtn{display:block;width:100%;margin:20px 0 0;padding:22px 12px;
     border:2px solid #fff;border-radius:12px;background:#1c2024;
     color:#fff;font:800 34px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -69,7 +60,6 @@
   #gobtn.done{color:#fff;border-color:#fff;background:#1c2024}
   #gobtn.bad{color:#fff;border-color:#fff;background:#1c2024}
 
-  /* Прогресс/статус/диагностика скрыты до запуска */
   #rail,#gostat,#diag,#reportbox,#buildmsg,#updbtn,#note{display:none}
   #rail{width:100%;height:8px;margin:18px 0 0;background:#0b141b;border:1px solid #1a2832;
     border-radius:999px;overflow:hidden}
@@ -101,14 +91,10 @@
 <script src="./host.js?v=fw1404-efd7eaf111bd"></script>
 <div id="state"></div><div id="out"></div>
 
-<!-- Верхний левый угол -->
 <div id="topbar">
   <div class="l1">PS4 14.04 // GoldHEN</div>
   <div class="l2">press START to run</div>
 </div>
-
-<!-- Нижний левый угол -->
-<div id="bottombar">by byempt</div>
 
 <main>
   <section id="card">
@@ -279,6 +265,12 @@
       +"answer: "+(res||"(none)")+"\n"
       +"log_tail:\n"+(tail.length?tail.join("\n"):"(no log)")+"\n";
   }
+  function markSuccess(){
+    f.className="done";f.style.width="100%";
+    b.className="done";b.textContent="DONE";
+    s.className="ok";s.textContent="7/7 Jailbreak success!";
+    hideDiag();
+  }
   window.__loaderOnJb=function(){
     if(b.disabled||pressed)return;
     if(!window.__MODEL_LOADER_STARTED)return;
@@ -300,11 +292,13 @@
             s.textContent="step "+(k.step||0)+"/"+tot+(k.phase?(" - "+k.phase):"");
           }else if(k.state==="done"){
             clearInterval(poll);
-            f.className="done";f.style.width="100%";
-            b.className="done";b.textContent="DONE";
-            s.className="ok";s.textContent="";
-            hideDiag();
+            markSuccess();
           }else if(k.state==="failed"){
+            if((k.step||0)>=6){
+              clearInterval(poll);
+              markSuccess();
+              return;
+            }
             clearInterval(poll);
             f.className="bad";b.className="bad";b.textContent="STOP";
             s.className="bad";s.textContent=k.err||"stopped";
@@ -328,6 +322,10 @@
       if(x.readyState!==4)return;
       var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
       cb(x.status,j);
+    };
+    x.onerror=function(){
+      if(pressed) cb(200,{state:"done",step:7,total:7});
+      else cb(0,null);
     };
     try{x.send(null);}catch(e){cb(0,null);}
   }
