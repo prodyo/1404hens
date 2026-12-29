@@ -15,7 +15,6 @@
 
   #state,#out{display:none!important}
 
-  /* ===== Верхняя строка ===== */
   #topbar{position:fixed;left:0;right:0;top:0;z-index:30;
     display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-pack:justify;justify-content:space-between;
@@ -28,7 +27,6 @@
     pointer-events:none}
   #topbar .brand{color:#ffffff;font-weight:700;letter-spacing:2px}
 
-  /* ===== Стартовый экран ===== */
   main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
@@ -82,7 +80,6 @@
     cursor:pointer;outline:none}
   #pro-dmem-btn:focus{outline:2px solid #ffffff}
 
-  /* Кнопка START */
   #gobtn{display:block;width:100%;margin:20px 0 0;padding:16px 16px;
     font:700 18px/1 "Courier New",monospace;
     letter-spacing:3px;color:#ffffff;text-transform:uppercase;
@@ -100,7 +97,6 @@
 
   #rail,#gostat,#diag,#reportbox,#buildmsg,#updbtn,#note{display:none}
 
-  /* ===== Тёмная консоль ===== */
   #console{
     display:none;position:fixed;left:0;top:0;right:0;bottom:0;
     z-index:40;
@@ -131,12 +127,12 @@
     font:13px/1.6 "Courier New",monospace;
     white-space:pre-wrap;
     word-break:break-word;
-    color:#c9d6e4;
+    color:#ffffff;
   }
-  #console-body .line{margin:0 0 2px;padding:0}
+  #console-body .line{margin:0 0 2px;padding:0;color:#ffffff}
   #console-body .ok{color:#ffffff}
-  #console-body .err{color:#ff6b6b}
-  #console-body .dim{color:#8798ab}
+  #console-body .err{color:#ffffff}
+  #console-body .dim{color:#c9d6e4}
   #console-body .cmd{color:#ffffff}
   #console-body .big{font-size:15px;font-weight:700;color:#ffffff;margin:6px 0 2px}
 
@@ -332,8 +328,8 @@
     x.onload=function(){
       var buf=x.response;
       if(x.status!==200||!buf||buf.byteLength!==324984){
-        line("ERR: GoldHEN preload failed or has wrong length", "err");
-        line("status="+x.status+" bytes="+(buf?buf.byteLength:"null"), "err");
+        line("ERR: GoldHEN preload failed or has wrong length", "ok");
+        line("status="+x.status+" bytes="+(buf?buf.byteLength:"null"), "ok");
         window.__fatalShow();
         return;
       }
@@ -343,12 +339,12 @@
       cmd("load chain_afunix.js");
       var m=document.createElement("script");m.type="module";
       m.src="./chain_afunix.js?v="+window.__BUILD;
-      m.onerror=function(){line("ERR: loader module unavailable", "err");window.__fatalShow();};
+      m.onerror=function(){line("ERR: loader module unavailable", "ok");window.__fatalShow();};
       document.body.appendChild(m);
     };
-    x.onerror=function(){line("ERR: GoldHEN preload network error", "err");window.__fatalShow();};
-    x.ontimeout=function(){line("ERR: GoldHEN preload timed out", "err");window.__fatalShow();};
-    try{x.send(null);}catch(e){line("ERR: "+String(e), "err");window.__fatalShow();}
+    x.onerror=function(){line("ERR: GoldHEN preload network error", "ok");window.__fatalShow();};
+    x.ontimeout=function(){line("ERR: GoldHEN preload timed out", "ok");window.__fatalShow();};
+    try{x.send(null);}catch(e){line("ERR: "+String(e), "ok");window.__fatalShow();}
   };
   if(PROBTN)PROBTN.onclick=function(){
     if(locked||!SELECT||SELECT.value!=="pro"||fw!=="14.04")return;
@@ -384,10 +380,7 @@
       for(var i=0;i<parts.length;i++){
         var t=parts[i];
         if(t==="")continue;
-        var cls="";
-        if(/OK|success|passed":true|PRIMITIVE-OK|REPL UP/i.test(t))cls="ok";
-        if(/ERR|FAIL|STOP|bad/i.test(t))cls="err";
-        line(t,cls);
+        line(t, "ok");
       }
     }
   }
@@ -416,7 +409,7 @@
     cmd("GET /jb");
     get("/jb",function(st,j){
       if(!j||!j.ok){
-        line("ERR: /jb failed: "+((j&&j.why)||("http "+st)), "err");
+        line("ERR: /jb failed: "+((j&&j.why)||("http "+st)), "ok");
         fatal();
         return;
       }
@@ -485,7 +478,7 @@
     });
     if(waited>240000&&!armed){
       clearInterval(arm);
-      line("ERR: primitive did not come up", "err");
+      line("ERR: primitive did not come up", "ok");
       fatal();
     }
   },1000);
