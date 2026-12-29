@@ -7,106 +7,137 @@
 <style>
   *{-webkit-box-sizing:border-box;box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{background:#000;color:#e8f1f7;
+  body{background:#0b1118;color:#e8f1f7;
     font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
     -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;
     overflow:hidden}
   #state,#out{display:none!important}
 
-  #topbar{position:fixed;left:18px;top:14px;z-index:50;
-    font:13px/1.45 "Courier New",monospace;letter-spacing:.5px;color:#cfd9e2}
-  #topbar .l1{color:#e8f1f7}
-  #topbar .l2{color:#8ea4b6}
+  #topbar{position:fixed;left:0;right:0;top:0;z-index:30;
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-pack:justify;justify-content:space-between;
+    -webkit-box-align:center;align-items:center;
+    padding:14px 20px;
+    font:12px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    letter-spacing:.5px;color:#7f9cbe;
+    background:linear-gradient(180deg,rgba(8,15,24,.9),rgba(8,15,24,0));
+    pointer-events:none}
+  #topbar .brand{color:#eaf2fb;font-weight:600;letter-spacing:1px}
 
   main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
     -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    padding:24px 16px}
+    padding:72px 20px 40px;
+    background:
+      radial-gradient(circle at 20% 0%,#17324f 0%,transparent 55%),
+      radial-gradient(circle at 80% 100%,#12263b 0%,transparent 55%),
+      #0b1118}
 
-  #card{position:relative;width:100%;max-width:560px;padding:34px 34px 26px;
-    border:1px solid #1d2d38;border-radius:18px;background:#0a0f14;
-    -webkit-box-shadow:0 24px 60px rgba(0,0,0,.7);box-shadow:0 24px 60px rgba(0,0,0,.7);
-    text-align:center;overflow:hidden}
+  #card{width:100%;max-width:620px;padding:32px 36px 34px;
+    border-radius:14px;
+    background:rgba(16,27,40,.78);
+    border:1px solid rgba(88,140,200,.22);
+    box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);
+    text-align:left}
 
   #tag{display:none}
-  #modeltitle{margin:0 0 18px;color:#f2f8fc;
-    font:300 26px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
-    letter-spacing:1px;text-align:left}
+  #modeltitle{margin:0 0 6px;font-size:26px;font-weight:600;
+    letter-spacing:.2px;color:#f2f8fc}
+  #sub{margin:0 0 24px;font-size:12px;color:#7f9cbe;letter-spacing:.5px}
   #modeltop{display:none}
-  #modelbox{margin:0;text-align:left}
-  #modelbox label{display:none}
-  #model-select{width:100%;padding:13px 14px;border:1px solid #3a4a57;border-radius:10px;
-    background:#0d141b;color:#e8f1f7;font:16px/1.4 "Courier New",monospace;outline:none;
-    -webkit-appearance:none;appearance:none}
-  #model-select:focus{border-color:#fff;outline:2px solid #fff}
-  #modelnote{min-height:28px;margin:10px 0 0;color:#8ea4b6;
-    font:12px/1.5 "Courier New",monospace;text-align:left}
 
-  #pro-dmem-btn{display:none;width:100%;margin:10px 0 0;padding:12px 10px;
-    border:1px solid #fff;border-radius:10px;background:#1c2024;color:#fff;
-    font:700 14px/1.3 "Courier New",monospace;letter-spacing:1px;cursor:pointer;outline:none}
-  #pro-dmem-btn:focus{outline:2px solid #fff}
+  #modelbox{margin:0}
+  #modelbox label{display:block;font-size:11px;letter-spacing:1.4px;
+    text-transform:uppercase;color:#7f9cbe;margin-bottom:8px}
+  #model-select{width:100%;padding:14px 14px;font-size:15px;color:#eaf2fb;
+    background:rgba(7,15,26,.85);
+    border:1px solid rgba(88,140,200,.35);border-radius:10px;outline:none;
+    -webkit-appearance:none;appearance:none;
+    -webkit-transition:border-color .2s,box-shadow .2s;
+    transition:border-color .2s,box-shadow .2s}
+  #model-select:focus{border-color:#4da3ff;box-shadow:0 0 0 2px rgba(77,163,255,.25)}
+  #modelnote{min-height:32px;margin:10px 0 0;font-size:12px;color:#7389a6;line-height:1.5}
 
-  #gobtn{display:block;width:100%;margin:20px 0 0;padding:22px 12px;
-    border:2px solid #fff;border-radius:12px;background:#1c2024;
-    color:#fff;font:800 34px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
-    letter-spacing:6px;cursor:pointer;outline:none;
+  #pro-dmem-btn{display:none;width:100%;margin:10px 0 0;padding:11px 12px;
+    border:1px solid rgba(160,205,255,.4);border-radius:10px;
+    background:rgba(7,15,26,.85);color:#eaf2fb;
+    font:700 13px/1.3 "Courier New",monospace;letter-spacing:.5px;
+    cursor:pointer;outline:none}
+  #pro-dmem-btn:focus{outline:2px solid #4da3ff}
+
+  #gobtn{display:block;width:100%;margin:20px 0 0;padding:16px 16px;
+    font:700 18px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    letter-spacing:1px;color:#fff;text-transform:uppercase;
+    background:linear-gradient(180deg,#2b7fd4 0%,#1c5aa0 100%);
+    border:1px solid rgba(150,200,255,.55);border-radius:10px;
+    cursor:pointer;outline:none;
+    box-shadow:0 8px 20px rgba(15,55,110,.45);
     -webkit-transition:all .2s;transition:all .2s}
-  #gobtn:focus{outline:3px solid #fff;outline-offset:2px}
-  #gobtn[disabled]{padding:20px 12px;color:#fff;border-color:#fff;background:#1c2024;
-    font-size:24px;letter-spacing:4px;cursor:default}
-  #gobtn.run{padding:20px 12px;color:#fff;border-color:#fff;background:#1c2024;
-    font-size:24px;letter-spacing:2px}
-  #gobtn.done{color:#fff;border-color:#fff;background:#1c2024}
-  #gobtn.bad{color:#fff;border-color:#fff;background:#1c2024}
+  #gobtn:hover{filter:brightness(1.08)}
+  #gobtn:active{-webkit-transform:translateY(1px);transform:translateY(1px)}
+  #gobtn:focus{outline:none;box-shadow:0 0 0 3px rgba(120,180,255,.4),0 8px 20px rgba(15,55,110,.45)}
+  #gobtn[disabled]{background:rgba(12,22,34,.85);color:#7f9cbe;
+    border-color:rgba(88,140,200,.25);box-shadow:none;
+    font-size:14px;letter-spacing:1px;cursor:default}
 
   #rail,#gostat,#diag,#reportbox,#buildmsg,#updbtn,#note{display:none}
 
+  /* ===== Консоль ===== */
   #console{
     display:none;position:fixed;left:0;top:0;right:0;bottom:0;
-    z-index:40;background:#000;color:#d8e6f2;
-    font:14px/1.55 "Courier New",monospace;
-    padding:54px 18px 90px 18px;
-    overflow:auto;text-align:left;white-space:pre-wrap;word-break:break-word;
+    z-index:40;
+    background:linear-gradient(180deg,#13325c 0%,#0e2748 55%,#0a1e38 100%);
+    color:#eaf2fb;
+    font:14px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    overflow:hidden;
     -webkit-user-select:text;user-select:text;
   }
-  #console .line{margin:0;padding:0}
-  #console .ok{color:#7df0a6}
-  #console .err{color:#ff8b83}
-  #console .dim{color:#7e93a5}
-  #console .cmd{color:#fff}
   #console.active{display:block}
 
-  /* Кнопка JB поверх консоли */
-  #jbbtn{
-    display:none;
-    position:fixed;
-    left:50%;
-    bottom:28px;
-    -webkit-transform:translateX(-50%);transform:translateX(-50%);
-    z-index:70;
-    min-width:220px;
-    padding:16px 28px;
-    border:2px solid #fff;border-radius:12px;
-    background:#1c2024;color:#fff;
-    font:800 24px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
-    letter-spacing:4px;cursor:pointer;outline:none;
-    -webkit-transition:all .2s;transition:all .2s;
+  #console-head{
+    padding:22px 26px 14px;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:.3px;
+    color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.4);
   }
-  #jbbtn:focus{outline:3px solid #fff;outline-offset:2px}
-  #jbbtn.active{display:block}
 
-  /* Экран Restart your console */
+  #console-body{
+    position:absolute;
+    left:0;right:0;top:72px;bottom:64px;
+    overflow:auto;
+    padding:0 26px 12px;
+    font:12px/1.55 "Courier New",monospace;
+    white-space:pre-wrap;
+    word-break:break-word;
+    color:#e4eefb;
+  }
+  #console-body .line{margin:0;padding:0}
+  #console-body .ok{color:#a7f3d0}
+  #console-body .err{color:#ff8b83}
+  #console-body .dim{color:#b9cbe0}
+  #console-body .cmd{color:#fff}
+  #console-body .big{font-size:18px;font-weight:700;color:#fff;margin:8px 0 4px}
+
+  #console-rail{
+    position:absolute;left:26px;right:26px;bottom:28px;height:10px;
+    border-radius:999px;
+    background:rgba(6,20,40,.75);
+    border:1px solid rgba(130,180,240,.35);
+    overflow:hidden;
+  }
+  #console-fill{
+    height:100%;width:0;
+    background:linear-gradient(90deg,#39a8ff,#6fd4ff);
+    -webkit-transition:width .25s;transition:width .25s;
+  }
+
   #fatal{
-    display:none;
-    position:fixed;left:0;top:0;right:0;bottom:0;
-    z-index:60;
-    background:#000;
-    color:#ff4d4d;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
+    display:none;position:fixed;left:0;top:0;right:0;bottom:0;
+    z-index:60;background:#000;color:#ff4d4d;
+    align-items:center;justify-content:center;text-align:center;
     font:600 28px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;
     letter-spacing:1px;
   }
@@ -117,13 +148,15 @@
   }
 
   @media (max-width:520px){
-    #card{padding:24px 18px 20px;border-radius:16px}
-    #modeltitle{font-size:21px}
-    #gobtn{font-size:28px;padding:18px 10px}
-    #gobtn[disabled]{font-size:20px;padding:16px 10px}
-    #console{font-size:12px;padding:46px 12px 80px 12px}
+    #card{padding:22px 18px 22px;border-radius:12px}
+    #modeltitle{font-size:20px}
+    #gobtn{font-size:15px;padding:14px 10px}
+    #gobtn[disabled]{font-size:12px;padding:12px 10px}
+    #console-head{font-size:16px;padding:16px 16px 10px}
+    #console-body{top:54px;bottom:54px;padding:0 14px 8px;font-size:11px}
+    #console-rail{left:14px;right:14px;bottom:20px;height:8px}
     #fatal{font-size:22px}
-    #jbbtn{font-size:18px;padding:14px 20px;min-width:180px}
+    #topbar{padding:12px 14px}
   }
 </style>
 </head>
@@ -132,27 +165,28 @@
 <div id="state"></div><div id="out"></div>
 
 <div id="topbar">
-  <div class="l1">PS4 14.04 // GoldHEN</div>
-  <div class="l2">press START to run</div>
+  <div class="brand">PS4 14.04 // GoldHEN</div>
+  <div id="ready">Ready</div>
 </div>
 
 <main>
   <section id="card">
     <div id="tag">PS4 HEN LOADER</div>
     <h1 id="modeltitle">Select your ps4 model</h1>
+    <div id="sub">FW 14.04 &nbsp;/&nbsp; GoldHEN v2.4b19</div>
     <div id="modeltop">Console model: not selected</div>
     <div id="modelbox">
-      <label for="model-select">SELECT YOUR PS4 MODEL</label>
+      <label for="model-select">Console model</label>
       <select id="model-select" aria-describedby="modelnote">
         <option value="">Choose model...</option>
         <option value="pro">PS4 Pro</option>
         <option value="slim">PS4 Slim</option>
         <option value="fat">PS4 Fat / Original</option>
       </select>
-      <p id="modelnote">Manual selection; the browser cannot identify Pro / Slim / Fat.</p>
+      <p id="modelnote">Manual model selection. Same FW 14.04 offsets and all seven gates are retained.</p>
     </div>
     <button id="pro-dmem-btn" type="button">RUN PRO DMEM TEST (experimental)</button>
-    <button id="gobtn" disabled>WAIT</button>
+    <button id="gobtn" disabled>SELECT MODEL</button>
     <div id="rail"><div id="fill"></div></div>
     <div id="gostat"></div>
     <pre id="diag"></pre>
@@ -163,8 +197,11 @@
   </section>
 </main>
 
-<div id="console"></div>
-<button id="jbbtn" class="">JB</button>
+<div id="console">
+  <div id="console-head">step 1/7: kernel chain + .text patches...</div>
+  <div id="console-body"></div>
+  <div id="console-rail"><div id="console-fill"></div></div>
+</div>
 <div id="fatal">Restart your console</div>
 
 <script>
@@ -176,7 +213,9 @@
       STATUS=document.getElementById("gostat"),
       PROBTN=document.getElementById("pro-dmem-btn"),
       CONSOLE=document.getElementById("console"),
-      JBBTN=document.getElementById("jbbtn"),
+      CHEAD=document.getElementById("console-head"),
+      CBODY=document.getElementById("console-body"),
+      CFILL=document.getElementById("console-fill"),
       FATAL=document.getElementById("fatal");
   var LABELS={pro:"PS4 Pro",slim:"PS4 Slim",fat:"PS4 Fat / Original"};
   var KEY="fw1404_console_model_v1";
@@ -215,14 +254,16 @@
     }
   }
 
-  function clr(){ if(CONSOLE)CONSOLE.textContent=""; }
+  function clrBody(){ if(CBODY)CBODY.textContent=""; }
+  function setHead(t){ if(CHEAD)CHEAD.textContent=t; }
+  function setFill(p){ if(CFILL)CFILL.style.width=Math.max(0,Math.min(100,p))+"%"; }
   function line(text,cls){
-    if(!CONSOLE)return;
+    if(!CBODY)return;
     var d=document.createElement("div");
     d.className="line"+(cls?(" "+cls):"");
     d.textContent=text;
-    CONSOLE.appendChild(d);
-    CONSOLE.scrollTop=CONSOLE.scrollHeight;
+    CBODY.appendChild(d);
+    CBODY.scrollTop=CBODY.scrollHeight;
   }
   function cmd(text){ line("> "+text,"cmd"); }
   window.__consoleOpen=function(){
@@ -230,24 +271,18 @@
     CONSOLE.className="active";
     var c=document.getElementById("card");
     if(c)c.style.display="none";
-    clr();
+    clrBody();setFill(0);
+    setHead("step 1/7: kernel chain + .text patches...");
     cmd("start loader");
     line("model: "+((window.__PS4_MODEL&&window.__PS4_MODEL.label)||"?"), "dim");
     line("fw: "+((window.__PS4_MODEL&&window.__PS4_MODEL.firmware)||"?"), "dim");
   };
   window.__consoleLine=line;
   window.__consoleCmd=cmd;
-  window.__consoleClear=clr;
-  window.__fatalShow=function(){
-    if(JBBTN)JBBTN.className="";
-    if(FATAL)FATAL.className="active";
-  };
-  window.__jbShow=function(){
-    if(JBBTN)JBBTN.className="active";
-  };
-  window.__jbHide=function(){
-    if(JBBTN)JBBTN.className="";
-  };
+  window.__consoleSetHead=setHead;
+  window.__consoleSetFill=setFill;
+  window.__consoleClear=clrBody;
+  window.__fatalShow=function(){ if(FATAL)FATAL.className="active"; };
 
   window.__cleanBar=function(){
     var cfg=window.__PS4_MODEL;
@@ -306,9 +341,6 @@
     if(locked){ if(typeof window.__loaderOnJb==="function") window.__loaderOnJb(); return; }
     window.__startModelLoader(false);
   };
-  if(JBBTN)JBBTN.onclick=function(){
-    if(typeof window.__loaderOnJb==="function") window.__loaderOnJb();
-  };
   update();
 })();
 </script>
@@ -318,14 +350,26 @@
   var b=document.getElementById("gobtn"),s=document.getElementById("gostat"),
       f=document.getElementById("fill"),d=document.getElementById("diag"),
       armed=false,pressed=false;
-  var JBBTN=document.getElementById("jbbtn");
   function line(t,cls){ if(window.__consoleLine) window.__consoleLine(t,cls); }
   function cmd(t){ if(window.__consoleCmd) window.__consoleCmd(t); }
+  function setHead(t){ if(window.__consoleSetHead) window.__consoleSetHead(t); }
+  function setFill(p){ if(window.__consoleSetFill) window.__consoleSetFill(p); }
   function fatal(){ if(window.__fatalShow) window.__fatalShow(); }
-  function hideJb(){ if(window.__jbHide) window.__jbHide(); }
-  function showJb(){ if(window.__jbShow) window.__jbShow(); }
 
-  var seenSteps=0;
+  var seenSteps=0,pollRef=null;
+
+  function dumpStep(stp,n){
+    var label=stp.label||"";
+    var head="step "+n+(label?(": "+label):"");
+    line(head, "big");
+    if(stp.res!=null){
+      var res=String(stp.res);
+      var parts=res.split(/\r?\n/);
+      for(var i=0;i<parts.length;i++){
+        if(parts[i]!=="") line(parts[i]);
+      }
+    }
+  }
 
   function dumpNewSteps(k){
     if(!k||!k.steps)return;
@@ -333,31 +377,21 @@
     while(seenSteps<arr.length){
       var stp=arr[seenSteps];
       seenSteps++;
-      var head="step "+(stp.n||seenSteps)+" ("+(stp.label||"?")+")";
-      line(head, "dim");
-      if(stp.res!=null){
-        var res=String(stp.res);
-        var parts=res.split(/\r?\n/);
-        for(var i=0;i<parts.length;i++){
-          if(parts[i]!=="") line("  "+parts[i]);
-        }
-      }
+      dumpStep(stp, stp.n||seenSteps);
     }
   }
 
   function markSuccess(){
-    clearInterval(pollRef);
-    hideJb();
+    if(pollRef){clearInterval(pollRef);pollRef=null;}
+    setFill(100);
+    setHead("7/7: Jailbreak success!");
     line("7/7 Jailbreak success!", "ok");
   }
-
-  var pollRef=null;
 
   window.__loaderOnJb=function(){
     if(pressed)return;
     if(!window.__MODEL_LOADER_STARTED)return;
     pressed=true;
-    hideJb();
     cmd("GET /jb");
     get("/jb",function(st,j){
       if(!j||!j.ok){
@@ -371,9 +405,13 @@
         get("/jbstat",function(st2,k){
           if(!k)return;
           var tot=k.total||7;
+          if(k.step) setFill(Math.round((k.step||0)/tot*100));
           if(k.phase && k.phase!==lastPhase){
             lastPhase=k.phase;
             cmd(k.phase);
+          }
+          if(k.step && k.phase){
+            setHead("step "+(k.step||0)+"/"+tot+": "+k.phase);
           }
           dumpNewSteps(k);
           if(k.state==="running"){
@@ -384,9 +422,8 @@
               markSuccess();
               return;
             }
-            clearInterval(pollRef);
+            if(pollRef){clearInterval(pollRef);pollRef=null;}
             dumpNewSteps(k);
-            line("STOP: "+(k.err||"failed"), "err");
             if(k.tail&&k.tail.length){
               line("log tail:", "dim");
               for(var j2=0;j2<k.tail.length;j2++) line(k.tail[j2], "dim");
@@ -421,7 +458,9 @@
         armed=true;clearInterval(arm);
         if(window.__cleanBar)window.__cleanBar();
         line("primitive ready", "ok");
-        showJb();
+        setHead("primitive ready");
+        setFill(10);
+        if(window.__loaderOnJb) window.__loaderOnJb();
       }
     });
     if(waited>240000&&!armed){
